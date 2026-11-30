@@ -49,11 +49,11 @@ HANDOFF.md 的审计（审计副本曾放在本地 ~/workspace/poki-audit/）、
 
 | 候选 | 免费额度（口径） | 看图 | 对用户的判定 | 备注 |
 |------|------------------|------|--------------|------|
-| 智谱 GLM 免费视觉系列（GLM-4.6V-Flash / GLM-4.1V-Thinking-Flash / GLM-4V-Flash） | 官方文档列为免费模型（docs.bigmodel.cn 免费模型页），0 元调用；限速数值不公开、控制台可查，非按天封顶型 | ✓ 本行即视觉系列；4.6V-Flash 128K 上下文 | **首选**：手机号注册即得 Key（open.bigmodel.cn），国内直连 | GLM-4V-Flash 输出上限小（第三方实测 max_tokens ≤1024），给动作决策够用；免费只覆盖 4.x 代 Flash，5.x 旗舰收费，model id 别写死、防下线 |
-| 阿里百炼（通义千问）新用户免费额 | 第三方情报口径：多数模型各约 100 万 Token 免费额、有效期 90 天、快照与最新版额度独立计——**以注册后控制台到账为准** | ✓ Qwen-VL 系列 | **有条件**：国内账号可领，额度与覆盖模型须控制台实读 | 一次性额度（90 天），适合第 1 期调试期烧；过期后从池中降级 |
-| Gemini API 免费档（Google AI Studio） | 官方不公布统一限额表；第三方按 AI Studio 限额页汇总：Flash-Lite 约 500 次/天、Flash 约 20 次/天，按项目计、同项目多 Key 不叠加 | ✓ Gemini Flash 系列原生多模态 | **有条件/需实测**：支持地区不含中国大陆，jaycyou21 能否发 Key、手机网络能否直连均未验 | 免费档数据可能被用于改进产品——截图会发过去，敏感界面任务慎用此源（护栏层可按任务排除） |
+| 智谱 GLM 免费视觉系列（GLM-4.6V-Flash / GLM-4.1V-Thinking-Flash / GLM-4V-Flash） | 官方文档列为免费模型（docs.bigmodel.cn 免费模型页），0 元调用；限速数值不公开、控制台可查，非按天封顶型 | ✓ 本行即视觉系列；4.6V-Flash 128K 上下文 | **首选**：手机号注册即得 Key（open.bigmodel.cn），国内直连 | GLM-4V-Flash 输出上限小（第三方实测 max_tokens ≤1024），给动作决策够用；免费只覆盖 4.x 代 Flash，5.x 旗舰收费，model id 别写死、防下线。（2026-11-30 复核：三视觉模型仍免费；GLM-4.5-Flash 已于 2026-01-30 退役、GLM-Z1 退役；GLM-5.3-Flash 不免费（限时五折）；新用户另有 2000 万 Tokens 体验包，需实名；第三方快照称 4.6V-Flash 仅 1 并发） |
+| 阿里百炼（通义千问）新用户免费额 | 第三方情报口径：多数模型各约 100 万 Token 免费额、有效期 90 天、快照与最新版额度独立计——**以注册后控制台到账为准** | ✓ Qwen-VL 系列 | **有条件**：国内账号可领，额度与覆盖模型须控制台实读 | 一次性额度（90 天），适合第 1 期调试期烧；过期后从池中降级。（2026-11-30 复核：口径不变；新增坑：sk-sp 专属密钥调用不消耗免费额度，必须用通用密钥；仅华北 2（北京）地域有免费额） |
+| Gemini API 免费档（Google AI Studio） | 官方不公布统一限额表；第三方按 AI Studio 限额页汇总：Flash-Lite 约 500 次/天、Flash 约 20 次/天，按项目计、同项目多 Key 不叠加 | ✓ Gemini Flash 系列原生多模态 | **有条件/需实测**：支持地区不含中国大陆，jaycyou21 能否发 Key、手机网络能否直连均未验 | 免费档数据可能被用于改进产品——截图会发过去，敏感界面任务慎用此源（护栏层可按任务排除）。（2026-11-30 复核：数字仍为 Flash 20 次/天、Flash-Lite 500 次/天，但代号已换代——当前免费 Flash 为 gemini-3.8-flash、Flash-Lite 为 gemini-3.5-flash-lite；2026-04 的"1500 次/天"口径已过期勿引；3.8 Flash 付费价 2027-01-01 起翻倍） |
 | ChatGPT 登录（Codex 后端） | 非免费，是 Plus 已付沉没成本；与 Mac 上 Codex 共用同一额度池 | 待验（截图喂入未测） | **实验项**：已在 PLAN 第四节，细节见彼处 | 吃额度快、通道可能被官方收紧，不作主力 |
-| GitHub Models 免费档 | 曾有：高阶模型约 50 次/天、低阶约 150 次/天（第三方汇总） | ✓（GPT-4o 等） | **存疑，暂不纳入**：有来源称该服务已于 2026-07-30 退役，与其他来源冲突，未实测 | 若日后实测可用再补入；不为它先做适配 |
+| GitHub Models 免费档 | 曾有：高阶模型约 50 次/天、低阶约 150 次/天（第三方汇总） | ✓（GPT-4o 等） | **已退役，不再候选**：GitHub 官方文档确认 2026-07-30 全面退役，playground、模型目录、推理 API、BYOK 全部不可用；微软建议迁往 Azure AI Foundry（付费）。（2026-11-30 复核定论） | 若日后实测可用再补入；不为它先做适配 |
 | OpenRouter :free 模型、Groq 等 | 未核 | 部分 ✓ | **未核候选**：不列入首批，池子跑通后按需逐个核 | — |
 
 **明确不可用（防再惦记）**：Kaggle AI Models 的 $10/天额度锁死在 Kaggle Benchmarks 环境内，
@@ -326,3 +326,141 @@ appium/appium-ios monorepo（packages/webdriveragent），旧仓只留预编译�
 
 - 用户由 fish-pocket（DSH iOS 版，对接 iCTRL 操控手机）提出「操控手机的 App 与 Pack 合并」，随即定性：现在只是 iPhone-use 前期调研，不立项。合并计划草案在 `~/workspace/pack/PACK-PHONE-MERGE-PLAN-DRAFT.md`，封存待 12-09 收官复盘。
 - 对本调研的增量事实：fish-pocket 的操控层是第三方 iCTRL（侧载+开发者模式+首次设置用电脑），其安全口径（敏感动作先问、双音量键急停、只本机监听）可列为「手」的现成参照件，与 testmanagerd 主线、iphone-cli 无障碍树路线并列比较。
+
+### iCTRL 与 iphone-cli 深读（2026-11-23，用户令「先了解清楚」，纯阅读未动设备）
+
+**iCTRL（OpenMinis，https://github.com/OpenMinis/iCTRL）——fish-pocket「操控手机」的真身**
+
+- 本质：常驻不退的 XCUITest runner（WDA 同路、借其机制但自述未抄代码），在手机上开 HTTP JSON-RPC 2.0 服务（默认 8200 端口、默认只听 127.0.0.1），agent 经它点按/滑动/输入/读 UI 树/截图/启停 App/开 URL；另有 H.264 屏幕流与浏览器控制页。自带 `GET /skill` 操作手册与 `GET /schema` 方法表，agent 拿到地址可自学调用。
+- 许可证：**Apache-2.0**（1.32.0 前为 AGPL-3.0，已换）。对 Pack 公开仓友好：可引用、可修改、可分发，与 fish-pocket 本体「公开改造版需作者授权」形成对照——合并若走 iCTRL，许可证不卡。
+- 安全模型：配对必须在手机上点允许（通知长按菜单），X25519 换钥 + 每请求 HMAC-SHA256 封包、防重放与时钟偏移；远程访问（局域网）默认关、附近发现（AWDL）只能从手机本体开；钥匙 30 天无成功调用自动失效；config 可吊销单个客户端。与 Pack 批准纪律同源、可对接。
+- 前提链（与用户现有地基逐项对位）：①签名：runner 的 IPA 内嵌 `.xctest` 测试包，必须由内向外签，**旧版 SideStore 用 ldid 签会漏签、装上即闪退，须最新版 SideStore**（用户 2026-11-11 经 iLoader 装的稳定版，版本待日后实机核对）；②DDI 挂载：XCUITest 依赖 testmanagerd，DDI 不挂 runner 起来就退；挂载三路——Xcode、StikDebug、iCTRL 伴侣 App；用户已有 StikDebug 且在 iOS 27 真机上配对挂载跑通（第 3 课），此链已实证；③开发者模式必须开（StikDebug 使用前提，用户侧应已开，待核）。
+- **现实卡点（名额）**：免费账号同时最多 3 个侧载 App，SideStore 本身占 1。iCTRL 官方口径：SideStore + runner + （StikDebug 或 iCTRL 伴侣 App 二选一）正好 3 个。用户现名额 3/3 为 SideStore、StikDebug、LiveContainer——**要装 runner 必须腾一个**：LiveContainer 那个名额与 runner 不能简单互换（runner 是测试宿主 App，装进容器大概率跑不起来，待核）；可行腾法是日后把 StikDebug 的系统直装与容器内副本去重，此事只记不动，待收官复盘时定。
+- iOS 27 兼容：官方只写 iOS 16+，未见 iOS 27 明确声明（仓库 2026-07 建、255 commits、持续发版至 2026-10 的 1.98.x）。其依赖链（个性化 DDI + RSD + testmanagerd）与 StikDebug 在用户 iOS 27 真机跑通的是同一条，机制上成立；iCTRL 本体在 iOS 27 的实测仍属未验。
+- 其他限制：用私有 XCTest/LSApplicationWorkspace API，不可能上 App Store（与本线侧载路线不冲突）；`unlock` 只能亮屏不能输密码；屏幕流在任何通道上不加密；旧 runner 曾有测试录像堆积占存储的坑，新版已关自带录屏。
+- fish-pocket 的接法：本体不含操控代码，它作为手机本机客户端连同机 iCTRL（127.0.0.1），「探索→操控手机」显示运行中即通。合并分层由此清楚：脑（成员/引擎）→ 客户端 → iCTRL（手），Pack 接入只需替换「脑」那一层。
+
+**iphone-cli（HyunSeob，第 15 名）三问结论**
+
+- 与此前笔记「CoreDevice 备用手（iphone-cli 路线）」是同一个东西，本次坐实。
+- 它**不是手机本机的手**：主体是装在电脑（Mac/Windows）上的 Rust 命令行工具，手机上不装任何 App、不用签名；从电脑经 CoreDevice 开发者服务连手机——读屏走无障碍树服务，触摸/输入走 iOS 27 新增的屏幕共享服务（com.apple.coredevice.displayservice），故**只支持 iOS 27+**；前提仍是 USB 点信任配对 + 开发者模式 + DDI 挂载（其自检工具可代装 DDI）。自述为照 Poki 公开行为的重新实现（未用 Poki 代码），设备通信同用 idevice（Rust/MIT）库——与 iCTRL 的 DDI 挂载层同源。
+- 验证面窄：作者只在一台 iPhone 15 Pro Max（iOS 27.0.1）上验过，仓库 2026-11-10 才建。对 Pack 线（Mac 在场）它是一条现成的「电脑驱动 iPhone」参照路；对 iPhone-use（手机独立版）不解决本机执行，只作参照、不作主线。
+- 注：该仓库页面本次未通过平台安全检查，本轮只取架构事实，未执行其任何安装/运行步骤。
+
+**对合并草案 Phase 0 的回填**：iCTRL 许可证（Apache-2.0，可用）✔；fish-pocket 许可证影响（本体不抄、只接 iCTRL）✔；操控层第一版选型证据倾向 iCTRL（现成、同地基、安全模型可对接），余下未验项：iCTRL 在 iOS 27 实测、runner 与 LiveContainer 名额腾挪、SideStore 版本是否够新。
+
+### iCTRL 已拿下存档（2026-11-23，用户拍板）
+
+- 用户原话「觉得有用就直接拿下，到时候 pack 出手机版就直接用这个」——操控层选型就此定案：**Pack 手机版的「手」= iCTRL**，合并草案岔路 2 关闭（iphone-cli 与自研 testmanagerd 退为参照，不再作候选）。
+- 已存档至 `~/workspace/iphone-standalone-agent/vendor/iCTRL/`：官方 Release v1.98.16 两个 IPA（大小与 API 资产记录逐字节一致、结构核对无误）+ 同标签源码（Apache-2.0 回读确认）。仅存档，未安装、未动设备。
+
+---
+
+## 第三轮周巡（2026-11-30，基线 2026-11-23 → 本轮）
+
+本轮专题线：③ 脑源池免费额度变动复核。下轮：④ 回环隧道提供者与 VPN 槽冲突实证 → 回到 ①。
+
+### Poki（JosssphZhou/poki）
+
+- main HEAD 1772435b（2026-11-29）；0.5.1 稳定版（2026-11-27）、0.5.2 稳定版（2026-11-29，Setup 0.2.10）。
+- 0.5.1 值得记的：分步引导装机（#649，含已装代理检测与免费 LocalDevVPN）、免费号 "Keep Poki Opening"
+  Apple Account 登录后 App 自行续签（#744）、Senses + Screen History（含**重启后 DDI 自动重挂**）、
+  本机 Local Models（Apple Intelligence + MLX Qwen 3 1.7B / 3.5 2B，6GB+ 内存机型）、
+  GPT-6.2 Sol / Astra 全面接入（PiSwift v1.6.0）。
+- 0.5.2：#825 配对/续签断连时可用 Loopback Shortcut 重连回环；#826 Setup 引导建 Cloudflare relay
+  并给 iPhone 扫码连接；#729 ChatGPT 实时语音音色选择；#782 应用内 ask_user 追问。
+- standalone 分支：仍停在 2026-11-11（6e9c858），**连续三周无提交**。
+- HANDOFF.md：最后改动仍为 2026-11-07，本轮无变化。
+- 真机反馈 issue（本轮新开 35 条，挑地基链相关的）：
+  - #852（2026-11-29）：iOS 18.7.3 真机 `developer_framework_unavailable`（缺 lib_TestingInterop.dylib）。
+    根因：Xcode 26.3 的 DDI 里已删此库；Mac 上 Xcode 26.3 / devicectl 先挂了它的 DDI 后，
+    Setup 见 dtservicehub / testmanagerd 已存在就跳过挂载 Poki 自身的 ddi-personalized（27B52，含该库），
+    而 `loadDeveloperFrameworksLocked` 在真机上仍无条件要求 dlopen 该库（模拟器分支已有
+    `#if TARGET_OS_SIMULATOR` 豁免）。重装 App 卸不掉已挂的 DDI，须重启手机再触发任务才挂回 Poki 的镜像。
+    ——对专题①的补充：把关点 1 的 dlopen 检查本身有版本偏斜 bug；"DDI 已挂载"≠"挂的是对的 DDI"，
+    Setup 的挂载检测是"服务存在即跳过"，不是内容校验。
+  - #833（2026-11-28）：ChatGPT 登录通道长任务（15–90+ 分钟）频繁断连，报错被 PiLoop.swift 吞成通用
+    "ChatGPT, the request failed."，且无瞬断重试（-1005 等）。——ChatGPT 登录实验通道的已知弱点：
+    长任务不断线需要重试/重连层，不只是"登录回调通不通"。
+  - #820（已关，2026-11-27）：回环按需自动恢复，对应 0.5.2 的 #825。
+  - #736（2026-11-24）：中国地区 LocalDevVPN 已连接仍显示未连接（0.5.0）——回环状态检测在国内网络下有误报，专题④素材。
+  - #785（2026-11-26）：Duo 内屏 Dianping 全屏截图 `target_display_unavailable`（延续 #572）。
+  - #853（2026-11-29）：Poki Setup 0.2.10 Windows x64 主线程栈溢出。
+  - #846：为机主发起的任务做自动解锁（Automatic Unlock）需求。
+
+### 专题③：脑源池免费额度变动复核（2026-11-30）
+
+证据强度：官方文档/定价页（经第三方复核转述）+ 第三方实读（AI Studio 限额页、阿里云开发者社区文章）；
+未登录任何一家控制台实读余额，额度数字以"控制台实读为准"的口径不变。
+
+- **智谱**：三视觉免费模型均仍在免费名单（第三方 2026-11-24 / 11-28 复核，对照官方定价页）：
+  GLM-4.6V-Flash（128K 上下文）、GLM-4.1V-Thinking-Flash（64K）、GLM-4V-Flash（16K，输出上限 1K）。
+  变化：GLM-4.5-Flash 已于 2026-01-30 退役（请求自动路由到 GLM-4.7-Flash）；GLM-Z1 系列退役；
+  新旗舰 GLM-5.3-Flash **不免费**（限时五折，输入 0.4 / 输出 1.4 元每百万 tokens）——"Flash 后缀≠免费"。
+  新用户另有 2000 万 Tokens 体验包（需实名认证，有效期官方未写明）。并发上限仍不公开，
+  第三方快照称 4.6V-Flash 仅 1 并发。判定不变：**仍为首选**；model id 不写死（4.5 退役先例）。
+- **百炼**：核心口径不变——新用户每模型约 100 万 Token、90 天有效、仅华北 2（北京）地域、
+  快照与最新版额度独立计。新增实操坑（阿里云开发者社区 2026-11-24 文章）：**用 sk-sp 专属密钥调用
+  不消耗免费额度，必须用通用密钥**；另有 Token Plan 订阅制上线（付费，与免费额无关；
+  双十一新客价已于 11-30 截止）。判定不变：**仍为有条件**；入池前控制台实读，且须确认用通用密钥。
+- **Gemini**：免费档仍在，但模型代号已换代。2026-10-21 / 11-11 第三方实读（AI Studio 限额页，
+  Google 不再公开统一表）：当前免费 Flash 为 gemini-3.8-flash，5 RPM、20 RPD；
+  Flash-Lite 为 gemini-3.5-flash-lite，15 RPM、500 RPD；按项目计（同项目多 Key 不叠加），
+  每日午夜太平洋时间重置。旧代号 gemini-3.7-flash / gemini-3.5-flash 已于 2026-10-08 弃用
+  （分别映射到 3.8 / 3.6）；2.5 系列仅限老用户。2026-04 的"1500 次/天"口径已过期，勿再引用。
+  另：3.8 Flash 付费价 2027-01-01 起翻倍（输入 $0.75→$1.50 / 百万 tokens）。判定不变：
+  **仍为有条件/需实测**；model id 须更新为 3.8-flash / 3.5-flash-lite。
+- **GitHub Models**：**已确认退役**。GitHub 官方文档：2026-07-30 全面退役，playground、模型目录、
+  推理 API、BYOK 全部不可用；微软建议迁往 Azure AI Foundry（付费）。本轮把"存疑，暂不纳入"改为
+  **已退役，不再候选**。
+
+### StikDebug / idevice / SideStore / jitterbugpair
+
+- StikDebug：自 2026-11-22（63713ea2）后无新提交；Release 仍为 3.2.2。
+- idevice：HEAD 仍为 c8fff6d7（2026-11-22），本轮无新提交。
+- SideStore：仍为 4f3d18d9（2026-11-06），无变化。
+- jitterbugpair：自 2022-09 后无提交。
+
+### 同类与邻近
+
+- pymobiledevice3：本轮只有 crash / stackshot 方向（a7821be5，2026-11-29：pycrashreport 2.10.0 线程列表、
+  stackshot 单请求取符号名 f8c0ecb2），无 DDI / testmanagerd 变化。
+- go-ios：自 2026-11-20 后无新提交。
+- WebDriverAgent（appium/appium-ios monorepo）：活跃；#244（2026-11-28）修 Control Center 保留与
+  Duo 显示属性/点按；另有测试重组 #258。仍为对照组。
+- iphone-cli：本轮仅 README 加 Glama MCP 徽章（2026-11-24）；HEAD 仍为 8b43faea（0.1.10）。
+- 新入场者（GitHub 搜索，2026-11-23 后创建）：
+  - **heyallencao/xue（2026-11-29，MIT，0 星）**：手机独立版 agent，值得跟。README 自述：进程内桥
+    （无障碍树 + OCR 合并）做观察与输入、PiSwift AgentSession、模型自带端点、凭证存钥匙串、
+    截图上传默认关、无遥测；Mac / Xcode / USB 只做构建签名与设备准备，XueTunnel 扩展
+    （需 Network Extensions 签名能力）用于设备准备；自述真机上已跑通"模型开 App、读屏、导航 UI 元素"
+    与"打开设置读结果"流程；但"完整首次装机流程尚未在外部开发者设备上复现"。与 Poki 的区别：
+    部署目标 iOS 18.0、Xcode 27.2 验证；未提 testmanagerd / DDI 细节。本轮未做源码级静态审计
+    （见下），只按 README 定性为"待审的第二个独立版实现"，下轮视情况补审计。
+  - yunyyy0912-gif/dshgo（2026-11-29）：跑在 iPhone 上的 DSH Go 客户端（文件/抓网页工具、任意
+    OpenAI 兼容端点），TrollStore 路线只支持 iOS ≤17；是手机端编码 agent，不是 UI 自动化 agent，不入主线。
+  - oxmumu3/dot-iphone-mcp（2026-11-28）：宿主侧 MCP 桥 + App Store companion 应用 DSH Dot
+    （读日历/提醒/健康等官方接口、锁屏/灵动岛批准卡），不是 UI 自动化，不入主线。
+  - edigeh/iphone-agent、risingjerry/iphone-agent-pool（2026-11-26）：均为 Mac 宿主侧。
+  - Wakandag/ScreenAgent（2026-11-25）：ESP32 板载端侧 agent；OOBB1027/esp32-iphone-agent
+    （2026-11-29）为同路线未签名 IPA 构建。硬件路线对照组。
+  - samigiman/phone-use-skills：技能文档合集。
+  - 本轮无其他手机独立版入场者；**未克隆任何新仓库**：一次执行风险检查未通过，本轮新入场者只做
+    README 级只读定性，源码级静态审计顺延至下轮（由用户决定是否继续）。
+
+### X 通道（Weir，本轮 2 次搜索均成功返回）
+
+- 余额 2892/5000（2026-12-01 UTC 重置）；两次搜索各 5 条。"Poki iPhone agent"：Poki 热度上升
+  （约 2.2k 星，11-29 多条推广帖；入选一份 "App of the Year 2026" 榜单，与 OpenMinis 并列）；
+  无新增技术事实。"xue iphone agent OR iphone-cli OR testmanagerd"：命中 OpenCode iPhone App
+  11-28 上架 App Store（Anomaly 出品，手机上看/管 coding agent，非 phone-use）、phone-harness
+  v0.3.3 实测帖（宿主侧工具，OCR 一行 bug、遥测默认开）；无 xue / testmanagerd 新增技术事实。
+
+### 对 PLAN 的修订（本轮）
+
+- 第五节闸 3：补充 #852 教训——探针除分三段记录外，还须记录"当前挂载的是哪份 DDI / 各框架文件是否存在"，
+  区分"DDI 未挂"与"挂错了 DDI"（Xcode 26.3 的 DDI 缺 lib_TestingInterop.dylib；Setup 的挂载检测是
+  服务存在即跳过，不校验内容）。dlopen 检查本身可能因版本偏斜误报，探针须把该库列为"版本相关"而非无条件必需。
+- 第五节闸 2：补充 Poki 0.5.1 已实现"重启后 DDI 自动重挂"（Senses）——重启恢复可由 App 内自动完成，
+  是闸 2 的有利证据，仍须在我们自己的组合上实测。
+- 第四节脑源池候选表：按专题③复核更新（见上；GitHub Models 改为已退役）。

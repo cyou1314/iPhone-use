@@ -169,6 +169,8 @@ GitHub Models 存疑暂不纳入、Kaggle 额度明确不可用）：见 `docs/r
 （2026-11-23 补充，作者确认的标准流程：重启后若只开 Clash Mi 卡回环检查，先用 LocalDevVPN
 启动一次自动化——等日志出现 `[runner] running`——保持 Automation 开着，再断开 LocalDevVPN
 切回 Clash Mi；见 Poki docs/iphone-guide.md f294e495。按此流程验。）
+（2026-11-30 补充：Poki 0.5.1 已实现"重启后 DDI 自动重挂"（Senses）——重启恢复可由 App 内自动完成，
+是闸 2 的有利证据，仍须在我们自己的组合上实测。）
 - **闸 3 · 会话探针（一票否决）**：写一个最小探针 App（免费签名侧载），只做三件事：
 连上 testmanagerd → 请求一个最小 UI 自动化会话 → 读一次前台界面的控件树快照。
 不做点击、不接模型。读不出树 = 会话合法性不成立 = 整个「手」不成立，立即停下改道
@@ -179,6 +181,9 @@ GitHub Models 存疑暂不纳入、Kaggle 额度明确不可用）：见 `docs/r
 不要混成一个"会话不通"。另加一个 CoreDevice 探测分支：试手机内 App 能否打开
 axAuditDaemon remoteAXService / displayservice / universal HID——若通，testmanagerd 之外
 多一条备用"手"，但不改变闸 3 的一票否决地位。）
+（2026-11-30 补充，见 Poki #852：探针还须记录"当前挂载的是哪份 DDI / 各框架文件是否存在"，
+区分"DDI 未挂"与"挂错了 DDI"——Xcode 26.3 的 DDI 缺 lib_TestingInterop.dylib，而 Setup 的挂载检测
+是服务存在即跳过、不校验内容；dlopen 检查本身可能因版本偏斜误报，把该库列为"版本相关"而非无条件必需。）
 - **闸 4 · 续签长跑（并行，不阻塞）**：SideStore + 探针 App 挂着跑满 7 天，
 记录自动续签成功/失败情况（Sonnet 4.6 点名：这是持续运营风险，要最早开始计时）。
 - 可选实验（有空才做）：预装已签名的 WDA IPA，试 processcontrol 在手机端拉起它，
