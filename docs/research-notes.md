@@ -464,3 +464,180 @@ appium/appium-ios monorepo（packages/webdriveragent），旧仓只留预编译�
 - 第五节闸 2：补充 Poki 0.5.1 已实现"重启后 DDI 自动重挂"（Senses）——重启恢复可由 App 内自动完成，
   是闸 2 的有利证据，仍须在我们自己的组合上实测。
 - 第四节脑源池候选表：按专题③复核更新（见上；GitHub Models 改为已退役）。
+
+---
+
+## 第四轮周巡（2026-12-07，基线 2026-11-30 → 本轮）
+
+本轮专题线：④ 回环隧道提供者与 VPN 槽冲突实证。下轮（2026-12-09 收官）：成熟版结论汇总，停用本每周任务。
+
+### Poki（JosssphZhou/poki）
+
+- main HEAD e76bb234（2026-12-01），基线后仅一笔提交：修 Windows Setup 栈溢出、备 Setup 0.2.11（#861，
+  对应 issue #871/#853）。0.5.3 已开 pre-alpha（build 2937，与主线同 commit）；稳定版仍为 0.5.2，
+  Setup 稳定版仍为 0.2.10。
+- **standalone 分支尖端已变为 e76bb234（2026-12-01），与 main 同步**——结束了自 2026-11-11（6e9c858）
+  以来连续四周的停滞。但 e76bb234 本身是 Windows Setup 修复，分支合入后未见独立版专属新提交；
+  独立版仍停留在 0.2.x 形态，分支对齐不等于独立版有新进展。
+- HANDOFF.md：最后改动仍为 2026-11-07，本轮无变化。
+- 真机反馈 issue（本轮新开，挑地基链/护栏相关的）：
+  - #894（2026-12-02）：**本机续签安装失败的新模式**。续签刷新本身成功（新 profile 到 2026-12-09），
+    但 installd 在设 App Extension placeholder 时拒绝安装：widget 扩展 bundle ID
+    `com.wongzeonsing.poki.widgets.…` 与要求的父前缀不匹配（IXErrorDomain Code=8，
+    "Mismatched bundle IDs"），2026-12-02 当天同一错误出现 3 次；旧 App 继续可用，只有续签安装被挡。
+    ——对 PLAN 闸 4 的增量：7 天续签的风险不只"续签本身成败"，profile 刷出来也可能装不回去。
+  - #895（2026-12-02）：iPhone 13 Pro Max / iOS 27.2.1 上**双音量键急停失效**（只弹出音量指示，
+    "Automation Running" 常驻、任务继续跑；报告版本 Poki 0.5.3）。——流程 C 的急停路径在 27.2.1
+    上有回归，待作者复核。
+  - #898（2026-12-03）：经 Tailscale 连不上用户自建 OpenAI 兼容端点（tailnet IP/MagicDNS）；报告未给
+    URL、报错文本与 VPN 配置细节，尚无可复现信息。——与专题④相关：Tailscale 同样占 VPN 槽，
+    其在场时回环 VPN 的状态未在该 issue 里说清。
+  - #863（2026-11-30）：启动与本地连接检查慢——可达但不发字节的 TCP 监听在本地 macOS 试验里中位
+    1.662 秒才报连通；另有主线程读设备鉴权能力、重复读 provisioning profile、包隧道多一次字节拷贝。
+    提案：后台 TCP 可达即报、复用未变的设置与 provisioning 信息、鉴权读移出主线程。——回环检查
+    延迟是已知性能问题，非连通性故障。
+  - #917/#915（2026-12-06）：本机 decider 超时与"继续执行…"指令被误判为恢复历史任务，属对话路由层，
+    不入地基链。
+  - #736 补记（作者 2026-11-25 回复）：中国地区 LocalDevVPN"已连接仍显示未连接"的根因作者判定为
+    网络问题——手机连不上 GitHub，DDI 下载失败、开发者服务 stays off；修复在 #629（Setup 回落到
+    jsDelivr 镜像并按 digest 校验、超时而非挂起）。即该症状未必是 VPN 状态检测误报，可能是 DDI
+    下载失败的表象。
+
+### 专题④：回环隧道提供者与 VPN 槽冲突实证
+
+证据强度：官方文档/作者自述（强）+ 多项目源码互证（强）+ 真机 issue（第三方实测）。
+
+1. **提供者已收敛：回环隧道 = LocalDevVPN（App Store 免费应用，作者 jkcoxson / Stossy11）**。
+   Poki 官方指南（docs/iphone-guide.md，当前 main）明文："A VPN app on the iPhone that routes
+   `10.7.0.1` back to the iPhone. The free LocalDevVPN from the App Store works, and so do Karing
+   and Shadowrocket set up through Poki's instructions." StikDebug README 同款口径：前置条件列
+   "A loopback VPN such as LocalDevVPN"，步骤为"Launch LocalDevVPN and enable the VPN"，
+   排障写明 "Heartbeat errors → Ensure that the VPN is on and that you are connected to Wi-Fi."
+   AltLoad 的 LocalDevVPN.swift（代码）写清机制：LocalDevVPN 是回环 VPN，"routes 10.7.0.1 into
+   a tunnel whose provider swaps each packet's source and destination addresses and writes it
+   straight back"——发往 10.7.0.1 的连接以"像来自另一台机器"的样子到达本机服务，
+   "which is what remotepairingd needs. No computer is involved."
+2. **家谱**：LocalDevVPN 仓库（jkcoxson/LocalDevVPN）最新为 2026-11-29 的 v1.4.0（ea9a6f49），
+   之前 2026-11-10 降最低 iOS 到 15.0。SideStore README 补上链条：SideStore 用 jkcoxson/em_proxy
+   提供的"specially designed VPN"装机/续签，em_proxy "leverag[es] … LocalDevVPN … to create the
+   VPN tunnel … to take advantage of Jitterbug's loopback method without requiring a paid developer
+   account"；另有 jkcoxson/minimuxer（iOS 沙盒内 lockdown muxer，复刻 usbmuxd 去"发现"设备以对接
+   LocalDevVPN）。em_proxy（2024-12-31 后无提交）与 minimuxer（2025-04 后无提交）均休眠，
+   但仍是 SideStore 正在用的组件。**结论：Poki、StikDebug、iCTRL、Crate、AltLoad、Husk
+   共用同一个回环提供者 LocalDevVPN；SideStore 经 em_proxy 走同一条隧道。**
+3. **VPN 槽冲突是 iOS 单 VPN 在线的直接后果，官方已有换 VPN 的标准流程**。iOS 同一时间只能激活一个
+   VPN 配置——日常代理 VPN（Clash Mi / Surge / Shadowrocket / Tailscale / Karing）与回环 VPN
+   （LocalDevVPN）互斥，二者不可同开。Poki 官方指南"Start automation after a restart with Clash Mi"
+   一节即为此写的标准流程：重启后若只开 Clash Mi 会卡在回环检查，先断 Clash Mi、连 LocalDevVPN、
+   在 Poki 里开 Automation、等日志出现 `[runner] running`、保持 Automation 开着、再断 LocalDevVPN
+   切回 Clash Mi、验算 37×19=703。另附诊断入口：Settings > Advanced > Diagnostics 对比各 VPN 下
+   的 "Reflected RemotePairing" 结果。野外实证：#528（重启后只开 Clash Mi 卡回环检查，
+   切 LocalDevVPN 即通）、#681（10.7.0.1 环回约 9 小时不应答后自行恢复）、#736（见上，症状或为
+   DDI 下载失败）。**对 PLAN 的影响：风险 #9 的"提供者"一半已结案（LocalDevVPN，Karing/
+   Shadowrocket 为替代）；"冲突"一半的运维约定已有官方流程——用 Agent 时须先换 VPN 启动自动化，
+   再切回日常 VPN，不是"Agent 时关日常 VPN"一句带过，而是"LocalDevVPN 起 automation →
+   切回日常 VPN"的两步顺序，DDI 挂上后日常 VPN 可继续用。**
+4. **自带隧道仍卡免费签名**：xue 的 XueTunnel 是自带 PacketTunnelProvider（见下节审计），
+   entitlement 为 `com.apple.developer.networking.networkextension`（packet-tunnel-provider），
+   与 Poki/StikDebug 依赖外部 LocalDevVPN 的选择形成对照——自带隧道要 Network Extensions 签名能力，
+   免费团队签不出（与 research-notes 基线结论一致），所以"借外部 App 的隧道"是免费号路线的
+   结构性选择，不是临时凑合。
+
+### xue 源码级静态审计（heyallencao/xue，2026-11-29 创建，MIT）
+
+- 审计副本：~/workspace/xue-audit/（HEAD 17ce3be，2026-11-29，仓库自创建后无新提交；本轮只做
+  只读文本阅读，未运行其安装器、未安装、未动设备）。
+- **定位**：第二个手机独立版 agent 实现（与 Poki 并列）。README 自述：真机上已跑通"模型开 App、
+  读屏、导航 UI 元素"与"打开设置读结果"流程；"完整首次装机流程尚未在外部开发者设备上复现"。
+  部署目标 iOS 18.0，Xcode 27.2 / iOS 27.2 模拟器验证过编译；PiSwift 作 agent 运行时
+  （pin f8696524），Mac 侧 USB 工具走 idevice（native/bridge-rs/Cargo.toml pin
+  rev 89702099，features 含 xctest / tunnel_tcp_stack / rsd / cryptexd / tss / pair）。
+- **自带回环隧道（与 Poki 路线不同）**：iOSApp/XueTunnel/PacketTunnelProvider.swift 自写
+  NEPacketTunnelProvider——只反射 10.7.0.1/32 的 IPv4 TCP 包（源/目的地址互换写回），
+  不匹配的包直接丢弃、不转发；隧道停则反射全停，不开任何端口。LoopbackTunnelManager
+  控制启停，注释明言"它永远不会自己顶掉另一个 VPN"（startVPNTunnel 前先读已存配置）。
+  但 XueTunnel.entitlements 与主 App 均带 packet-tunnel-provider  entitlement——免费号签不出的
+  老问题（见专题④第 4 条）。
+- **会话机制与 Poki 独立趋同（专题①的第二份代码证据）**：
+  iOSApp/XueApp/BridgeDeviceSession.m 与 BridgeSession.m 的建会话序列与 Poki 的 RecoveredNative.m
+  逐项相同——`sharedSessionPromiseAndImplicitlyInitiateSession:` → 失败则显式
+  `connectionForInitiatingSharedSession` + `sessionWithConnection:completion:` → 把
+  `+sharedSession` swizzle 到自有会话 → `registerInvalidationHandler:` → 
+  `enableAutomationModeWithError:`。BridgeSession.m 注释原文："Sequence:
+  connectionForInitiatingSharedSession → sessionWithConnection: →
+  registerInvalidationHandler: → enableAutomationModeWithError:." 且同样处理
+  enableAutomationMode 同步不返回时改走 `_XCT_enableAutomationModeWithReply:` 异步分支。
+  另有 "testmanagerd wedge" 概念（DeviceInFlightGuard.swift 注释）："a stale session wedges
+  testmanagerd"——陈旧会话会楔住 testmanagerd、阻塞下一次 UI 测试运行的 automation，
+  故用租约串行化保证 worker 永不重叠。**结论：两份独立实现收敛到同一建会话序列与同一三层
+  把关点（框架可加载 / 锁屏密码确认 / 会话有效性），PLAN 附二 A2 的收敛结论得到第二份代码佐证；
+  "IDE 侧声明授权进程"在任一实现里都不存在。**
+- **与 Poki 的一处不同做法**：xue 在构建期把 XCTest 框架嵌进 App 包（Xcode 构建阶段
+  "Embed XCTest frameworks (bridge probe)"，从 SDK 拷 XCTestCore / XCTestSupport /
+  XCTAutomationSupport / Testing / XCUIAutomation / XCTest + lib_TestingInterop.dylib，
+  重新签名；BridgeProbe.swift 先 dlopen 包内嵌的框架，再试本机 /System/Developer 路径）。
+  探针文件自限："It does NOT establish a session and must never be presented as
+  device-automation capability." 该做法是否绕过 #852 类"DDI 挂错/缺库"问题、以及把 SDK 框架
+  打进包里的合规与体积代价，均未验证，只记为"待第 0 期探针分支对照的另一实现"。
+- 判定更新：xue 从"待审的第二个独立版实现"升级为**已静态审计、无运行实证**——代码层面的
+  会话机制与隧道设计均可查，作者自述的真机流程仍只有作者自述，无外部复现。
+
+### 专题①交叉注记（idevice #141，供收官复用）
+
+- idevice 2026-12-01 合入 #141（a93e5d6e）："fix(xctest): open the dtxproxy IDE channel on
+  iOS 11-16"——iOS 11–16 上 runner 启动后收不到 test plan，因 testmanagerd 拒绝 IDE 通道；
+  改用 `dtxproxy:XCTestManager_IDEInterface:XCTestManager_DaemonConnectionInterface`（与
+  go-ios、pymobiledevice3 一致），在 iOS 15.4.1 与 16.5 的 Wi-Fi 真机上验证通过。
+  含义：**"IDE 通道"作为协议元素在经典 XCTest 流程里真实存在**（IDE 侧经 DTX proxy 连
+  testmanagerd）；但 Poki 与 xue 的进程内路径在 iOS 27 上都不走它——A2 收敛结论（进程内路径
+  无 IDE 侧声明步骤）不受影响，只补一笔：经典 runner 流程与进程内流程的会话建立路径不同，
+  不要把 #141 的修复读成进程内路径也需要 IDE 通道。
+
+### StikDebug / idevice / SideStore / jitterbugpair
+
+- StikDebug：本轮仅一笔 README 改动（ae9cf8cc，2026-12-06）；Release 仍为 3.2.2，无地基链功能变化。
+- idevice（jkcoxson）：本轮两笔——49e95846（2026-12-02，换 curve25519-dalek 5，
+  RUSTSEC-2026-0620 安全修复）与 a93e5d6e（2026-12-01，见专题①交叉注记）。
+- SideStore：**恢复活跃**。24360495（2026-12-05，修 iloader 配对文件问题，#1799：启动时
+  `PairingFileManager.shared.migratePairingFilesIfNeeded()` 迁移经 iloader 放入的配对文件
+  ALTPairingFile.mobiledevicepairing，删旧 PairingFile_RemoteRP/Lockdown.plist 后可正常刷新使用）
+  与 61338251（2026-12-06，submodule 指向修复，#1810）。配对文件链路的稳固化，与 PLAN
+  流程 A 第 2 步相关。
+- jitterbugpair（osy/Jitterbug）：自 2022-09 后无提交。
+
+### 同类与邻近
+
+- pymobiledevice3：活跃但本轮只有 crash / 文档方向（65d0d823，2026-12-06：pycrashreport 2.11.0；
+  2026-12-03 core_device 触摸坐标帮助按当前方向命名），无 DDI / testmanagerd 变化。
+- go-ios：自 2026-11-20 后无新提交。
+- WebDriverAgent（appium/appium-ios）：活跃；#262（2026-12-02，GET /wda/screen 的 stale
+  status bar lookup 重试）、#254（2026-11-30，W3C key actions 支持修饰键与特殊键）。仍为对照组。
+- iphone-cli：自 2026-11-24 后无新提交。
+- 新入场者（GitHub 搜索，2026-11-30 后创建，关键词 iphone agent / testmanagerd）：
+  - **minpeter/agent-iphone（2026-12-04，149 星）**：Linux 原生 CLI + MCP，USB 或无 root Wi-Fi
+    CoreDevice RSD 隧道 + ScreenCaptureService + CoreDevice HID 触摸/键盘，本地 ONNX 的
+    Set-of-Mark UI 感知。**宿主侧（Linux），且明确"Currently in private dogfooding … Source
+    release & PyPI package dropping soon"——只有 README/文档，尚无源码可审**，列为待源码发布的
+    宿主侧对照组，不入主线。
+  - **sbekti/iphonectl（2026-12-06，0 星）**：Mac 宿主侧 MCP，iOS 27+，USB/Wi-Fi，手机上不装东西，
+    走 iOS 私有开发者服务；自述"an iOS update can break it"。宿主侧对照组。
+  - draplater/cubietruck-iphone-agent（2026-12-04）：有线 AirPlay + USB HID 的硬件路线对照组。
+  - 其余多为服务器侧个人助理/技能文档（VilovietaSEO/iphone-ai-agent、TheSolyboy/gary 等），
+    与"手机独立跑"无关。本轮**无新的手机独立版入场者**；testmanagerd 关键词本周 0 个新仓。
+
+### X 通道（Weir，本轮未读到）
+
+- 本次未读到 X：Weir 搜索 "Poki iPhone agent" 返回 429（免费容量限流，free_capacity，
+  Retry-After 305 秒）；余额 3657/5000（2027-01-01 UTC 重置）。按章程上限 2 次搜索计，本轮
+  只做了 1 次尝试即遇限流，未做第二次（同窗口下限流与查询无关）。无新增 X 技术事实。
+
+### 对 PLAN 的修订（本轮）
+
+- §三组件 3（回环隧道）与 §六风险 #9：提供者已结案——LocalDevVPN（App Store 免费应用，
+  jkcoxson），Karing / Shadowrocket 为替代；冲突的运维约定细化为官方两步流程
+  （LocalDevVPN 起 automation → 切回日常 VPN），见 PLAN 正文。
+- 附二分歧 A2：补第二份独立代码证据（xue BridgeDeviceSession.m / BridgeSession.m 与 Poki
+  逐项相同的建会话序列），收敛结论不变、证据等级上升。
+- 未推翻的旧结论：standalone 分支对齐 main 不等于独立版有新进展（合入的唯一提交是 Windows
+  Setup 修复）；DDI 跟进仍是卡点（#736 的 DDI 下载失败、#894 的续签安装失败均为新证据）；
+  免费号 7 天续签的运营风险再添一例（#894）。

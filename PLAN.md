@@ -75,7 +75,7 @@ StikDebug 在 iOS 17.4+ 上跑通，Poki 独立版用的也是同一地基。
 |---|------|--------|-------------|------------|
 | 1 | SideStore | 免费号侧载安装 + 7 天自动续签 | 现成 | 开源；装机与续签都靠它 |
 | 2 | jitterbugpair | 一次性生成配对文件 | 现成 | 开源小工具，Mac 上跑一次 |
-| 3 | 回环隧道 | 让 App 在本机连上开发者服务（RSD） | 借形 | 照 StikDebug 已跑通的做法，不自写包隧道、不碰付费权限 |
+| 3 | 回环隧道 | 让 App 在本机连上开发者服务（RSD） | 借形 | 照 StikDebug 已跑通的做法，不自写包隧道、不碰付费权限；**提供者已查明（2026-12-07 专题④）**：回环隧道 = App Store 免费应用 LocalDevVPN（jkcoxson），Karing / Shadowrocket 为替代——Poki、StikDebug、iCTRL、Crate、AltLoad、Husk 共用同一提供者，SideStore 经 em_proxy 走同一条隧道。自带隧道要 Network Extensions 签名能力、免费号签不出，故借外部 App 的隧道是结构性选择。iOS 同一时间只能激活一个 VPN，日常代理 VPN 与回环 VPN 互斥，运维约定为官方两步流程：先用 LocalDevVPN 启动 automation（等 `[runner] running`），再切回日常 VPN |
 | 4 | idevice 协议栈 | 在 App 内说 lockdown / RSD / DTX 协议：配对、挂镜像、开服务 | 现成库 | Rust 开源库，StikDebug 与 Poki 都在用；许可证正式引用前再核一遍 |
 | 5 | 开发者镜像（DDI） | 让系统开放调试/测试服务 | 苹果官方文件 | 按机型与 iOS 版本个性化签发；iOS 27.0 的现成度是第 0 步要验的 |
 | 6 | 「手」执行器 | 读控件树、点按、打字、滑动、启停 App | **自研（核心）** | 走 testmanagerd 的 UI 自动化会话；参考实现是 Poki 的进程内做法（AGPL，只研读、自用；公开发布前另行处理许可证）。**会话能否被系统接受是全项目一票否决项，第 0 期先验（见第五节）** |
@@ -230,7 +230,7 @@ axAuditDaemon remoteAXService / displayservice / universal HID——若通，tes
 | 1 | iOS 27.0 的 DDI 镜像在工具链里的现成度；以及重启后纯手机重挂（含个性化签发）能否走通 | 第 0 期闸 1、闸 2 可能卡住 | 先验，且「获取」与「挂载」分开测；卡住就等社区跟进或换镜像来源，不硬造（2026-11-16 补充：iOS 27.3 已在野，Poki 0.4.1 的 DDI 在 27.3 上报过期，见 Poki #382——DDI 跟进速度是现实卡点） |
 | 2 | 进程内 testmanagerd **会话合法性**在我们组合上的确定性（能连 ≠ 会话被接受） | **全项目生死线**：不成立则「手」不存在 | 第 0 期闸 3 一票否决探针最先验；若不过，降级形态二选一：半自动（手机感知+规划、关键操作机主确认执行）或接受局域网常驻小主机辅助（违背「不依赖电脑」初衷，须你重新拍板） |
 | 3 | 免费账号配额：7 天签名、App 数量/App ID 上限；无人值守续签失败则 App 被吊销 | 组件数量受限；持续运营风险 | SideStore 自动续签；组件尽量合并进一个 App；第 0 期闸 4 先跑满 7 天实测续签可靠性 |
-| 9 | 回环隧道的提供者与 VPN 槽冲突（隧道由 SideStore/StikDebug/Karing 哪家提供、与日常 VPN 是否互斥） | 隧道不稳则地基时断时续 | 第 0 期闸 1 一并核实并实测冲突情况；必要时接受「用 Agent 时关日常 VPN」的运维约定（2026-11-23 补充：iOS 27.2+ 上多条 RSD 隧道必须共享同一 host UUID，否则设备撤掉已通告的服务——idevice e5645743；回环链实现时 UUID 须统一，不可每连接随机） |
+| 9 | 回环隧道的提供者与 VPN 槽冲突（隧道由 SideStore/StikDebug/Karing 哪家提供、与日常 VPN 是否互斥） | 隧道不稳则地基时断时续 | 第 0 期闸 1 一并核实并实测冲突情况；**提供者已结案（2026-12-07 专题④）**：LocalDevVPN（App Store 免费应用，jkcoxson），Karing / Shadowrocket 为替代；冲突确为 iOS 单 VPN 在线所致，官方流程为两步切换——LocalDevVPN 起 automation 后切回日常 VPN（DDI 挂上后日常 VPN 可继续用），不是全程关日常 VPN。必要时接受该运维约定（2026-11-23 补充：iOS 27.2+ 上多条 RSD 隧道必须共享同一 host UUID，否则设备撤掉已通告的服务——idevice e5645743；回环链实现时 UUID 须统一，不可每连接随机） |
 | 10 | 脑源轮换的副作用：各家看图/动作风格不一致、额度信号不统一 | 中途切换后任务前后矛盾；或误判额度来回横跳 | 任务内粘性（默认一任务一家、硬失败才切且带步骤摘要）；入池一致性小考；查不到余额的脑源按失败即切换处理（第四节） |
 | 4 | 苹果在系统更新里封堵开发者通道的某个环节 | 某次升级后要返修 | 这类方案的固有风险；升级系统前先看社区情况再升 |
 | 5 | 屏幕内容里的提示注入（恶意 App/网页文字骗模型点按） | 可能被诱导做错事 | 批准护栏 + 敏感清单 + 任务来源只有你本人 |
@@ -301,6 +301,14 @@ Sonnet 4.6、Gemini 亦列前二）。能连服务不等于会话被接受——
 确认（`enableAutomationModeWithError:` 内部触发）；③testmanagerd 会话有效性（失效监听+重开）。
 野外故障 #208/#320/#377 全部落在 ① 或 ②。Haiku 的"借用身份"假说不被代码支持，降级为不成立；
 分歧收敛为：无此类声明步骤。闸 3 探针改为分三段记录。）
+（2026-12-07 补第二份独立代码证据：xue 的 BridgeDeviceSession.m / BridgeSession.m 建会话序列
+与 Poki 逐项相同——sharedSessionPromise → 显式 connection + sessionWithConnection →
+swizzle +sharedSession → registerInvalidationHandler → enableAutomationModeWithError，
+且同样处理 enableAutomationMode 同步不返回时改走异步分支；另有 "testmanagerd wedge"
+概念——陈旧会话会楔住 testmanagerd。两份独立实现收敛到同一序列与同一三层把关点，
+A2 收敛结论证据等级上升。另注：idevice #141 证实"IDE 通道"（dtxproxy
+XCTestManager_IDEInterface）在经典 runner 流程里真实存在，但只用于 iOS 11–16 的 runner
+收 test plan，进程内路径不走它，不改变本结论。）
 - **WDA 顺序**：Sonnet 4.6 独家主张 WDA 先跑通第一路（预装 IPA + processcontrol 拉起），
 与多数意见相反；保留为第 0 期可选实验，用实测决定，不预先投入主线工时。
 - **Gemini 的终极建议**（接受局域网常驻辅助节点）与「日常不依赖电脑」的已拍板约束冲突，不采纳；
